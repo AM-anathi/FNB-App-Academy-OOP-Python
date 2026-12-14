@@ -1,0 +1,23 @@
+[
+  {
+    "id": "1",
+    "name": "Thembisa",
+    "phone_number": "0817013459",
+    "relationship": "Sister",
+    "is_favourite": true
+  },
+  {
+    "id": "2",
+    "name": "Mama",
+    "phone_number": "0768113411",
+    "relationship": "Mother",
+    "is_favourite": false
+  },
+  {
+    "id": "3",
+    "name": "Thabo",
+    "phone_number": "0823940203",
+    "relationship": "Friend",
+    "is_favourite": false
+  }
+]

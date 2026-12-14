@@ -1,0 +1,108 @@
+Safety Contacts App
+A desktop app for storing trusted emergency contacts. 
+Users create an account, log in, browse their contacts by relationship, and mark important people as favourites. 
+The app is built for people who want fast access to the right person when they feel unsafe, for example when walking alone or travelling by taxi/uber.
+
+Built as the capstone project for FNB App Academy 2026, by Anathi Mtshawu.
+
+Features:
+Sign up and log in, with hashed and salted passwords
+View all trusted contacts in a list
+Filter contacts by relationship (Family, Friend, Partner, Colleague) or by favourites
+Open a detail screen with name, phone number and relationship
+Mark or unmark a contact as a favourite
+Loading, error and empty states, so the app never shows a blank screen
+Clear error messages when the backend is not running
+
+Tech Stack:
+Part:	     Technology:
+Frontend	     Python, Flet
+Backend	         Python, FastAPI, Uvicorn
+Data models	     Pydantic classes
+Storage	        JSON file (contacts.json)
+Communication	REST API over HTTP, using httpx
+
+How the Project Meets the Capstone Requirements:
+Requirement:	                      Where it is in the project:
+A class modelling a real entity	      Contact class (name, phone number, relationship, favourite status), plus UserCredentials and UserPublic
+Data that persists via JSON or API   Contacts are stored in backend/data/contacts.json and served through a REST API
+Multi-view Flet interface	         Login, Sign Up, Contact List and Contact Detail screens
+Consistent theming	                 Shared colour scheme and relationship icons and colours across all views
+
+Project Structure:
+Safety_Contacts_App/
+  backend/
+    __init__.py
+    main.py              # FastAPI app: models, endpoints, authentication
+    data/
+      contacts.json      # stored contacts
+  frontend/
+    src/
+      main.py            # Flet app: all screens and API calls
+  venv/                  # virtual environment (not committed)
+  README.md
+
+Getting Started:
+
+Requirements
+Python 3.10 or newer
+Packages: fastapi, uvicorn, httpx, flet
+Installation
+# create and activate a virtual environment
+python -m venv venv
+venv\Scripts\Activate.ps1
+
+# install the packages
+pip install fastapi uvicorn httpx "flet[all]"
+Running the app
+The backend must be running before the frontend starts. Use two terminals.
+
+Terminal 1: backend
+
+cd backend
+python main.py
+You should see Uvicorn running on http://127.0.0.1:8000. Leave this terminal open.
+
+Terminal 2: frontend
+
+cd frontend\src
+python main.py
+The app window opens on the login screen. Create an account with "Sign up", then log in.
+
+API documentation
+With the backend running, open http://127.0.0.1:8000/docs to try every endpoint in the browser.
+
+API Endpoints
+Method	Path	Purpose
+GET	/	Landing page with a list of endpoints
+GET	/health	Check that the server is running
+GET	/contacts	List contacts (optional filters: relationship, is_favourite)
+POST	/contacts/{contact_id}/favourite	Mark a contact as a favourite
+DELETE	/contacts/{contact_id}/favourite	Remove a contact from favourites
+POST	/auth/register	Create an account
+POST	/auth/login	Log in
+Status codes used
+200 OK, 201 Created (new account)
+401 invalid email or password
+404 contact not found
+409 account already exists
+422 invalid data sent to the API
+500 unexpected server error (friendly message returned)
+Security Notes
+Passwords are never stored in plain text. Each password is hashed with PBKDF2-HMAC-SHA256 and a random salt.
+Login errors use one message for both wrong email and wrong password, so attackers cannot tell which one was wrong.
+Known Limitations
+User accounts are stored in memory, so they are lost when the backend restarts.
+Favourite changes are held in memory unless saved back to contacts.json [update this line depending on whether you added the save function].
+The alert feature (sending a message to trusted contacts) is not built yet.
+There is no screen yet for adding or deleting contacts.
+This is a learning project and is not a substitute for real emergency services.
+Future Improvements
+Add and delete contacts from the app
+An alert button that logs the situation (walking alone, in a taxi, somewhere unsafe) with a timestamp and shows an alert history
+Real SMS delivery through an API such as Africa's Talking
+Store accounts in a database or JSON file
+Move colours and fonts into a shared theme file
+
+Author
+Anathi Mtshawu, 
